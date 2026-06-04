@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: rubbish-api
+
+  # MySQL datasource
+  datasource:
+    url: jdbc:mysql://localhost:3306/rubbish_yanjiang?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 30000
+
+  # Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+
+  # File upload
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# MyBatis Plus
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.yanjiang.rubbish.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Server
+server:
+  port: 37252
+  servlet:
+    context-path: /api
+
+# JWT
+jwt:
+  secret: yanjiang-rubbish-system-secret-key-2026-very-long-and-secure
+  expiration: 86400000  # 24 hours in ms
+
+# MQTT
+mqtt:
+  broker-url: tcp://localhost:1883
+  client-id: rubbish-api-server
+  username: rubbish
+  password: rubbish123
+  topic:
+    bins: sensor/bins/#        # 垃圾桶传感器数据
+    vehicles: gps/vehicles/#  # 车辆GPS数据
+    toilets: sensor/toilets/# # 公厕传感器数据
+
+# Knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# Logging
+logging:
+  level:
+    com.yanjiang.rubbish: DEBUG
+    org.springframework.security: INFO
